@@ -346,11 +346,12 @@ function drawScene(o){
   gRoom.appendChild(el("rect",{x:x0,y:ceilY,width:x1-x0,height:floorY-ceilY,fill:"#0f1a22"}));
   gRoom.appendChild(el("rect",{x:x0,y:ceilY-6,width:x1-x0,height:6,fill:"#2a3b46",stroke:"#3d5563","stroke-width":"1"}));
   gRoom.appendChild(el("rect",{x:x0,y:floorY,width:x1-x0,height:10,fill:"url(#gFloorL)",stroke:"#3d5563","stroke-width":"1"}));
-  var n=Math.min(o.cols*o.rows, 6);
+  /* القطاع بيعرض عدد الأعمدة الفعلي (عدد الصفوف مش بيظهر في مقطع رأسي) */
+  var n=Math.max(1, Math.min(o.cols, 8));
   var step=(x1-x0)/(n+1);
   for(var i=0;i<n;i++){
     var cx=x0+step*(i+1);
-    var cw=Math.min(64, (x1-x0)/n*0.8);
+    var cw=Math.min(64, (x1-x0)/n*0.78);
     gCones.appendChild(el("path",{d:"M"+(cx-6)+" "+(ceilY+4)+" L"+(cx-cw/2)+" "+floorY+" L"+(cx+cw/2)+" "+floorY+" L"+(cx+6)+" "+(ceilY+4)+" Z",fill:"url(#gCone)"}));
     var lamp=el("rect",{x:cx-16,y:ceilY+4,width:32,height:6,rx:2,fill:"#ffd98a",opacity:".95"});
     if(i%2===0) lamp.setAttribute("class","lamp");
@@ -362,7 +363,7 @@ function drawScene(o){
     t.textContent=txt; gLabels.appendChild(t); return t;
   }
   lab((x0+x1)/2, 44, ar(o.Eact,0)+" لوكس على مستوى العمل","#ffd08a","11");
-  lab((x0+x1)/2, floorY+34, ar(o.A,1)+" م² · "+ar(o.N,0)+" وحدة · "+ar(o.power,0)+" وات","#dbe9f1","10.5");
+  lab((x0+x1)/2, floorY+34, ar(o.A,1)+" م² · "+ar(o.N,0)+" وحدة ("+ar(o.cols,0)+"×"+ar(o.rows,0)+") · "+ar(o.power,0)+" وات","#dbe9f1","10.5");
   var dx=x0-18;
   gDims.appendChild(el("line",{x1:dx,y1:ceilY,x2:dx,y2:floorY,stroke:"#6aa9ff","stroke-width":"1"}));
   gDims.appendChild(el("line",{x1:dx-4,y1:ceilY,x2:dx+4,y2:ceilY,stroke:"#6aa9ff","stroke-width":"1"}));
